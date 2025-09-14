@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Analysis Result - Hindi Music Emotion Recognition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .result-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 0;
+        }
+        .emotion-badge {
+            font-size: 1.2rem;
+            padding: 0.75rem 1.5rem;
+        }
+        .progress-custom {
+            height: 25px;
+        }
+        .stats-card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-music me-2"></i>
+                Hindi Music Emotion Recognition
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">
+                    <i class="fas fa-home me-1"></i>
+                    New Analysis
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Result Header -->
+    <section class="result-header">
+        <div class="container text-center">
+            <h1 class="display-5 mb-3">🎭 Emotion Analysis Result</h1>
+            <h2 class="h4 mb-2">{{ title }}</h2>
+            {% if artist %}
+            <p class="lead mb-0">by {{ artist }}</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Main Result -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Define emotion emojis globally for the template -->
+            {% set emotion_emojis = {
+                'romantic': '💕',
+                'heartbreak': '💔',
+                'longing': '🥺',
+                'resignation': '😔',
+                'energetic': '⚡',
+                'melancholic': '😢',
+                'happy': '😊',
+                'peaceful': '😌',
+                'angry': '😠',
+                'devotional': '🙏',
+                'patriotic': '🇮🇳',
+                'nostalgic': '📸',
+                'celebratory': '🎉',
+                'motivational': '💪',
+                'philosophical': '🤔',
+                'playful': '😄',
+                'neutral': '😐'
+            } %}
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <!-- Primary Emotion -->
+                    <div class="card stats-card mb-4">
+                        <div class="card-body text-center">
+                            <h3 class="card-title mb-4">Detected Emotion</h3>
+                            {% set emoji = emotion_emojis.get(result.emotion, '🎭') %}
+                            
+                            <div class="mb-4">
+                                <span style="font-size: 4rem;">{{ emoji }}</span>
+                            </div>
+                            
+                            <h2 class="text-primary mb-3">{{ result.emotion.title() }}</h2>
+                            
+                            <div class="mb-3">
+                                <span class="badge bg-primary emotion-badge">
+                                    Confidence: {{ "%.1f"|format(result.confidence * 100) }}%
+                                </span>
+                            </div>
+                            
+                            <div class="progress progress-custom mb-3">
+                                <div class="progress-bar bg-primary" role="progressbar" 
+                                     aria-valuenow="{{ result.confidence * 100 }}" 
+                                     aria-valuemin="0" aria-valuemax="100">
+                                    <script>
+                                        document.currentScript.parentElement.style.width = '{{ result.confidence * 100 }}%';
+                                    </script>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Emotion Probabilities -->
+                    {% if result.probabilities %}
+                    <div class="card stats-card mb-4">
+                        <div class="card-body">
+                            <h4 class="card-title mb-4">
+                                <i class="fas fa-chart-bar me-2"></i>
+                                Emotion Breakdown
+                            </h4>
+                            {% for emotion, probability in result.probabilities.items() %}
+                            {% set emoji = emotion_emojis.get(emotion, '🎭') %}
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span>{{ emoji }} {{ emotion.title() }}</span>
+                                    <span class="fw-bold">{{ "%.1f"|format(probability * 100) }}%</span>
+                                </div>
+                                <div class="progress" style="height: 20px;">
+                                    <div class="progress-bar {% if emotion == result.emotion %}bg-primary{% else %}bg-secondary{% endif %}" 
+                                         role="progressbar" style="width: {{ probability * 100 }}%"
+                                         aria-valuenow="{{ probability * 100 }}" 
+                                         aria-valuemin="0" aria-valuemax="100">
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Language Analysis -->
+                    {% if result.language_mix %}
+                    <div class="card stats-card mb-4">
+                        <div class="card-body">
+                            <h4 class="card-title mb-4">
+                                <i class="fas fa-language me-2"></i>
+                                Language Analysis
+                            </h4>
+                            <div class="row text-center">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <h5 class="text-primary">🇬🇧 English</h5>
+                                        <span class="h4">{{ "%.0f"|format(result.language_mix.english * 100) }}%</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <h5 class="text-primary">🇮🇳 Hindi</h5>
+                                        <span class="h4">{{ "%.0f"|format(result.language_mix.devanagari * 100) }}%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Lyrics Analysis -->
+                    {% if result.original_lyrics %}
+                    <div class="card stats-card mb-4">
+                        <div class="col-md-8">
+                        <h1 class="display-6 mb-4">
+                            <i class="fas fa-heart text-primary me-3"></i>
+                            Emotion Analysis Results
+                        </h1>
+                        
+                        <div class="card mb-4">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-music me-2"></i>
+                                    Song Information
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <h6 class="card-title">{{ result.song_title }}</h6>
+                                {% if result.artist %}
+                                <p class="card-text text-muted">by {{ result.artist }}</p>
+                                {% endif %}
+                                {% if result.auto_fetched %}
+                                <div class="alert alert-success mt-3">
+                                    <i class="fas fa-check-circle me-2"></i>
+                                    <strong>Lyrics automatically found!</strong> We successfully retrieved the lyrics from web sources.
+                                </div>
+                                {% elif result.lyrics_source == "provided" %}
+                                <div class="alert alert-info mt-3">
+                                    <i class="fas fa-user me-2"></i>
+                                    <strong>User-provided lyrics</strong> used for analysis.
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="row mb-4">
+                                <div class="col-md-4 text-center">
+                                    <div class="border-end">
+                                        <h6 class="text-muted">Original Length</h6>
+                                        <span class="h5">{{ result.original_lyrics|length }}</span>
+                                        <small class="text-muted d-block">characters</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <div class="border-end">
+                                        <h6 class="text-muted">Processed Length</h6>
+                                        <span class="h5">{{ result.processed_lyrics|length }}</span>
+                                        <small class="text-muted d-block">characters</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <h6 class="text-muted">Reduction</h6>
+                                    <span class="h5">{{ "%.0f"|format((1 - result.processed_lyrics|length / result.original_lyrics|length) * 100) }}%</span>
+                                    <small class="text-muted d-block">cleaned</small>
+                                </div>
+                            </div>
+
+                            <div class="accordion" id="lyricsAccordion">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="originalLyrics">
+                                        <button class="accordion-button collapsed" type="button" 
+                                                data-bs-toggle="collapse" data-bs-target="#collapseOriginal" 
+                                                aria-expanded="false" aria-controls="collapseOriginal">
+                                            Original Lyrics
+                                        </button>
+                                    </h2>
+                                    <div id="collapseOriginal" class="accordion-collapse collapse" 
+                                         aria-labelledby="originalLyrics" data-bs-parent="#lyricsAccordion">
+                                        <div class="accordion-body">
+                                            <pre class="text-wrap">{{ result.original_lyrics }}</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="processedLyrics">
+                                        <button class="accordion-button collapsed" type="button" 
+                                                data-bs-toggle="collapse" data-bs-target="#collapseProcessed" 
+                                                aria-expanded="false" aria-controls="collapseProcessed">
+                                            Processed Lyrics
+                                        </button>
+                                    </h2>
+                                    <div id="collapseProcessed" class="accordion-collapse collapse" 
+                                         aria-labelledby="processedLyrics" data-bs-parent="#lyricsAccordion">
+                                        <div class="accordion-body">
+                                            <pre class="text-wrap">{{ result.processed_lyrics }}</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Actions -->
+                    <div class="text-center">
+                        <a href="/" class="btn btn-primary btn-lg me-3">
+                            <i class="fas fa-plus me-2"></i>
+                            Analyze Another Song
+                        </a>
+                        <button class="btn btn-outline-secondary btn-lg" onclick="window.print()">
+                            <i class="fas fa-print me-2"></i>
+                            Print Results
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p>&copy; 2025 Hindi Music Emotion Recognition. Built with ❤️ for music lovers.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

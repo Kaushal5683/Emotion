@@ -81,7 +81,7 @@ class SimpleHindiEmotionClassifier:
                 'bhagwan', 'god', 'allah', 'ram', 'krishna', 'shiva', 'mata', 'devi',
                 'prayer', 'prarthna', 'mandir', 'temple', 'masjid', 'church', 'gurdwara',
                 'bhajan', 'kirtan', 'aarti', 'puja', 'worship', 'divine', 'sacred',
-                'holy', 'blessed', 'grace', 'kripa', 'ashirwad', 'darshan', 'moksha'
+                'holy', 'blessed', 'grace', 'kripa', 'ashirwad', 'darshan', 'moksha', 'ganesha', 'shiva'
             ],
             'patriotic': [
                 # National/patriotic words

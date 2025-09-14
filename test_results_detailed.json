@@ -1,0 +1,622 @@
+{
+  "test_timestamp": "2025-09-14 21:41:33",
+  "system_info": {
+    "ensemble_model_info": {
+      "model_type": "ensemble",
+      "model_name": "EnsembleEmotionClassifier",
+      "components": {
+        "enhanced_classifier": {
+          "model_type": "enhanced_rule_based",
+          "model_name": "EnhancedHindiEmotionClassifier",
+          "supported_emotions": [
+            "romantic",
+            "heartbreak",
+            "happy",
+            "energetic",
+            "peaceful",
+            "devotional",
+            "spiritual",
+            "motivational",
+            "inspirational",
+            "patriotic",
+            "folk",
+            "sufi",
+            "melancholic",
+            "philosophical",
+            "celebratory",
+            "nostalgic",
+            "playful",
+            "angry",
+            "longing",
+            "resignation"
+          ],
+          "total_keywords": 666,
+          "language_support": [
+            "Hindi",
+            "English",
+            "Hinglish",
+            "Regional"
+          ],
+          "features": [
+            "comprehensive_emotions",
+            "devotional_support",
+            "motivational_analysis",
+            "regional_detection",
+            "enhanced_confidence",
+            "structure_analysis"
+          ],
+          "song_types": [
+            "devotional",
+            "motivational",
+            "patriotic",
+            "sufi",
+            "folk",
+            "romantic",
+            "celebratory",
+            "classical",
+            "modern"
+          ]
+        },
+        "simple_classifier": {
+          "model_type": "rule_based",
+          "model_name": "SimpleHindiEmotionClassifier",
+          "supported_emotions": [
+            "romantic",
+            "heartbreak",
+            "longing",
+            "resignation",
+            "energetic",
+            "melancholic",
+            "happy",
+            "peaceful",
+            "angry",
+            "devotional",
+            "patriotic",
+            "nostalgic",
+            "celebratory",
+            "motivational",
+            "philosophical",
+            "playful"
+          ],
+          "total_keywords": 426,
+          "language_support": [
+            "Hindi",
+            "English",
+            "Hinglish"
+          ],
+          "features": [
+            "keyword_matching",
+            "weighted_scoring",
+            "batch_processing",
+            "structure_analysis"
+          ]
+        },
+        "transformer_available": false,
+        "preprocessor": "HindiTextPreprocessor"
+      },
+      "ensemble_weights": {
+        "enhanced": 0.6,
+        "simple": 0.2,
+        "transformer": 0.2,
+        "context": 0.1
+      },
+      "song_type_adjustments": [
+        "devotional",
+        "motivational",
+        "patriotic",
+        "sufi",
+        "folk",
+        "romantic"
+      ],
+      "features": [
+        "multi_classifier_ensemble",
+        "song_type_detection",
+        "confidence_calibration",
+        "contextual_analysis",
+        "regional_language_support",
+        "devotional_optimization",
+        "motivational_analysis",
+        "structural_progression"
+      ],
+      "supported_song_types": [
+        "devotional",
+        "motivational",
+        "patriotic",
+        "sufi",
+        "folk",
+        "romantic",
+        "celebratory",
+        "classical",
+        "modern",
+        "regional"
+      ],
+      "accuracy_optimizations": [
+        "ensemble_weighting",
+        "song_type_specific_adjustments",
+        "confidence_calibration",
+        "agreement_factor_analysis",
+        "contextual_boosting"
+      ]
+    },
+    "preprocessing_features": [
+      "Hinglish support",
+      "Regional language detection",
+      "Emotional marker preservation",
+      "Song type detection",
+      "Advanced normalization"
+    ]
+  },
+  "lyrics_classification": {
+    "devotional": {
+      "original_lyrics": "हे राम हे राम हे राम\n            तुम्हारा नाम सबसे प्यारा\n            भगवान की कृपा से\n            सब कुछ मिल जाता है\n            जय श्री राम जय श्री राम",
+      "processed_lyrics": "हे राम हे राम हे राम\nतुम्हारा नाम सबसे प्यारा\nभगवान की कृपा से\nसब कुछ मिल जाता है\nजय श्री राम जय श्री राम",
+      "prediction": {
+        "emotion": "neutral",
+        "confidence": 0.8112,
+        "song_type": "devotional",
+        "song_type_confidence": 0.0,
+        "processing_time": 0.00821828842163086,
+        "ensemble_method": "enhanced_rule_based_primary"
+      },
+      "processing_time_ms": 8.22
+    },
+    "motivational": {
+      "original_lyrics": "हम होंगे कामयाब एक दिन\n            मन में है विश्वास पूरा है\n            हम होंगे कामयाब एक दिन\n            जीत हमारी होगी\n            आगे बढ़ते जाना है",
+      "processed_lyrics": "हम होंगे कामयाब एक दिन\nमन में है विश्वास पूरा है\nहम होंगे कामयाब एक दिन\nजीत हमारी होगी\nआगे बढ़ते जाना है",
+      "prediction": {
+        "emotion": "neutral",
+        "confidence": 0.8112,
+        "song_type": "devotional",
+        "song_type_confidence": 0.0,
+        "processing_time": 0.0,
+        "ensemble_method": "enhanced_rule_based_primary"
+      },
+      "processing_time_ms": 0.0
+    },
+    "romantic": {
+      "original_lyrics": "तुम ही हो बंदे यहाँ\n            तुम ही हो वहाँ\n            जो वादा किया निभाना पड़ेगा\n            मोहब्बत में सब कुछ सहना पड़ेगा\n            तुम ही हो तुम ही हो",
+      "processed_lyrics": "तुम ही हो बंदे यहाँ\nतुम ही हो वहाँ\nजो वादा किया निभाना पड़ेगा\nमोहब्बत में सब कुछ सहना पड़ेगा\nतुम ही हो तुम ही हो",
+      "prediction": {
+        "emotion": "neutral",
+        "confidence": 0.8112,
+        "song_type": "devotional",
+        "song_type_confidence": 0.0,
+        "processing_time": 0.0,
+        "ensemble_method": "enhanced_rule_based_primary"
+      },
+      "processing_time_ms": 0.0
+    },
+    "patriotic": {
+      "original_lyrics": "वन्दे मातरम् वन्दे मातरम्\n            सुजलाम् सुफलाम् मलयज शीतलाम्\n            मातृभूमि तुझे प्रणाम\n            भारत माता की जय",
+      "processed_lyrics": "वन्दे मातरम् वन्दे मातरम्\nसुजलाम् सुफलाम् मलयज शीतलाम्\nमातृभूमि तुझे प्रणाम\nभारत माता की जय",
+      "prediction": {
+        "emotion": "neutral",
+        "confidence": 0.8112,
+        "song_type": "devotional",
+        "song_type_confidence": 0.0,
+        "processing_time": 0.0,
+        "ensemble_method": "enhanced_rule_based_primary"
+      },
+      "processing_time_ms": 0.0
+    },
+    "folk": {
+      "original_lyrics": "घूमर रे घूमर रे\n            घूमे रे बावरी घूमर रे\n            राजस्थानी लोक गीत\n            नाच रे मेरी रानी",
+      "processed_lyrics": "घूमर रे घूमर रे\nघूमे रे बावरी घूमर रे\nराजस्थानी लोक गीत\nनाच रे मेरी रानी",
+      "prediction": {
+        "emotion": "neutral",
+        "confidence": 0.8112,
+        "song_type": "devotional",
+        "song_type_confidence": 0.0,
+        "processing_time": 0.0,
+        "ensemble_method": "enhanced_rule_based_primary"
+      },
+      "processing_time_ms": 0.0
+    },
+    "heartbreak": {
+      "original_lyrics": "तुझे भुला दिया तुझे भुला दिया\n            दिल से मिटा दिया तुझे मिटा दिया\n            अब तो बस यादें हैं\n            टूटे हुए सपने हैं",
+      "processed_lyrics": "तुझे भुला दिया तुझे भुला दिया\nदिल से मिटा दिया तुझे मिटा दिया\nअब तो बस यादें हैं\nटूटे हुए सपने हैं",
+      "prediction": {
+        "emotion": "neutral",
+        "confidence": 0.8112,
+        "song_type": "devotional",
+        "song_type_confidence": 0.0,
+        "processing_time": 0.002003908157348633,
+        "ensemble_method": "enhanced_rule_based_primary"
+      },
+      "processing_time_ms": 2.0
+    }
+  },
+  "song_recognition": {
+    "devotional": [
+      {
+        "title": "Hanuman Chalisa",
+        "artist": "Various Artists",
+        "lyrics_found": true,
+        "lyrics_length": 3004,
+        "prediction": {
+          "emotion": "devotional",
+          "confidence": 0.8288117236861218,
+          "song_type": "devotional",
+          "song_type_confidence": 0.021141649048625793,
+          "processing_time": 0.01797628402709961,
+          "ensemble_method": "enhanced_rule_based_primary"
+        },
+        "lyric_acquisition_time_ms": 1898.4,
+        "classification_time_ms": 17.98,
+        "total_time_ms": 1916.38
+      }
+    ],
+    "motivational": [
+      {
+        "title": "Jai Ho",
+        "artist": "A.R. Rahman",
+        "lyrics_found": true,
+        "lyrics_length": 1433,
+        "prediction": {
+          "emotion": "playful",
+          "confidence": 0.6983763835201443,
+          "song_type": "devotional",
+          "song_type_confidence": 0.11724137931034483,
+          "processing_time": 0.0,
+          "ensemble_method": "enhanced_rule_based_primary"
+        },
+        "lyric_acquisition_time_ms": 1573.31,
+        "classification_time_ms": 0.0,
+        "total_time_ms": 1573.31
+      }
+    ],
+    "romantic": [
+      {
+        "title": "Tum Hi Ho",
+        "artist": "Arijit Singh",
+        "lyrics_found": true,
+        "lyrics_length": 1114,
+        "prediction": {
+          "emotion": "resignation",
+          "confidence": 0.6966777733426691,
+          "song_type": "devotional",
+          "song_type_confidence": 0.008695652173913044,
+          "processing_time": 0.018506765365600586,
+          "ensemble_method": "enhanced_rule_based_primary"
+        },
+        "lyric_acquisition_time_ms": 1659.95,
+        "classification_time_ms": 18.51,
+        "total_time_ms": 1678.46
+      }
+    ],
+    "patriotic": [
+      {
+        "title": "Vande Mataram",
+        "artist": "A.R. Rahman",
+        "lyrics_found": false,
+        "error": "Could not acquire lyrics"
+      }
+    ],
+    "folk": [
+      {
+        "title": "Nagada Sang Dhol",
+        "artist": "Shreya Ghoshal",
+        "lyrics_found": false,
+        "error": "Could not acquire lyrics"
+      }
+    ],
+    "heartbreak": [
+      {
+        "title": "Tujhe Bhula Diya",
+        "artist": "Mohit Chauhan",
+        "lyrics_found": true,
+        "lyrics_length": 1973,
+        "prediction": {
+          "emotion": "resignation",
+          "confidence": 0.7092922770527755,
+          "song_type": "devotional",
+          "song_type_confidence": 0.021621621621621623,
+          "processing_time": 0.01192474365234375,
+          "ensemble_method": "enhanced_rule_based_primary"
+        },
+        "lyric_acquisition_time_ms": 2296.06,
+        "classification_time_ms": 11.92,
+        "total_time_ms": 2307.98
+      }
+    ]
+  },
+  "preprocessing_features": {
+    "hinglish_mixed": {
+      "original": "Yeh dil hai mushkil, love करना है difficult",
+      "processed": "Yeh dil hai muskil, love करना है difficult",
+      "detected_song_type": {
+        "devotional": 0.0,
+        "motivational": 0.0,
+        "patriotic": 0.0,
+        "romantic": 0.25,
+        "folk": 0.0
+      },
+      "prediction": {
+        "emotion": "playful",
+        "confidence": 0.42048479423999996,
+        "song_type": "romantic",
+        "song_type_confidence": 0.25,
+        "processing_time": 0.0,
+        "ensemble_method": "enhanced_rule_based_primary"
+      }
+    },
+    "devotional_markers": {
+      "original": "हे भगवान! ॐ नमः शिवाय, जय श्री राम",
+      "processed": "हे भगवान! ॐ नमः शिवाय, जय श्री राम",
+      "detected_song_type": {
+        "devotional": 0.0,
+        "motivational": 0.0,
+        "patriotic": 0.0,
+        "romantic": 0.0,
+        "folk": 0.0
+      },
+      "prediction": {
+        "emotion": "neutral",
+        "confidence": 0.8112,
+        "song_type": "devotional",
+        "song_type_confidence": 0.0,
+        "processing_time": 0.0,
+        "ensemble_method": "enhanced_rule_based_primary"
+      }
+    },
+    "regional_elements": {
+      "original": "गोरे रंग पे ना इतना गुमान कर, पंजाबी मुंडा",
+      "processed": "गोरे रंग पे ना इतना गुमान कर, पंजाबी मुंडा",
+      "detected_song_type": {
+        "devotional": 0.0,
+        "motivational": 0.0,
+        "patriotic": 0.0,
+        "romantic": 0.0,
+        "folk": 0.0
+      },
+      "prediction": {
+        "emotion": "neutral",
+        "confidence": 0.8112,
+        "song_type": "devotional",
+        "song_type_confidence": 0.0,
+        "processing_time": 0.0026581287384033203,
+        "ensemble_method": "enhanced_rule_based_primary"
+      }
+    },
+    "repetitive_text": {
+      "original": "ला ला ला ला ला ला ला ला ला ला",
+      "processed": "ला ला ला ला ला ला ला ला ला ला",
+      "detected_song_type": {
+        "devotional": 0.0,
+        "motivational": 0.0,
+        "patriotic": 0.0,
+        "romantic": 0.0,
+        "folk": 0.0
+      },
+      "prediction": {
+        "emotion": "neutral",
+        "confidence": 0.8112,
+        "song_type": "devotional",
+        "song_type_confidence": 0.0,
+        "processing_time": 0.0,
+        "ensemble_method": "enhanced_rule_based_primary"
+      }
+    },
+    "emotional_interjections": {
+      "original": "हाय हाय! अरे वाह! बहुत खुशी की बात है",
+      "processed": "हाय हाय! अरे वाह! बहुत खुशी की बात है",
+      "detected_song_type": {
+        "devotional": 0.0,
+        "motivational": 0.0,
+        "patriotic": 0.0,
+        "romantic": 0.0,
+        "folk": 0.0
+      },
+      "prediction": {
+        "emotion": "neutral",
+        "confidence": 0.8112,
+        "song_type": "devotional",
+        "song_type_confidence": 0.0,
+        "processing_time": 0.0,
+        "ensemble_method": "enhanced_rule_based_primary"
+      }
+    }
+  },
+  "ensemble_components": {
+    "test_text": "तुम ही हो मेरे प्यार, तुम्हारे बिना जीवन अधूरा है",
+    "processed_text": "तुम ही हो मेरे प्यार, तुम्हारे बिना जीवन अधूरा है",
+    "ensemble_prediction": {
+      "emotion": "neutral",
+      "confidence": 0.8112,
+      "song_type": "devotional",
+      "song_type_confidence": 0.0,
+      "processing_time": 0.0,
+      "ensemble_method": "enhanced_rule_based_primary",
+      "individual_predictions": {
+        "enhanced": {
+          "emotion": "neutral",
+          "confidence": 0.5
+        },
+        "simple": {
+          "emotion": "neutral",
+          "confidence": 0.5,
+          "raw_scores": {
+            "romantic": 0,
+            "heartbreak": 0,
+            "longing": 0,
+            "resignation": 0,
+            "energetic": 0,
+            "melancholic": 0,
+            "happy": 0,
+            "peaceful": 0,
+            "angry": 0,
+            "devotional": 0,
+            "patriotic": 0,
+            "nostalgic": 0,
+            "celebratory": 0,
+            "motivational": 0,
+            "philosophical": 0,
+            "playful": 0
+          }
+        }
+      },
+      "ensemble_scores": {
+        "neutral": 0.4
+      },
+      "song_type_scores": {
+        "devotional": 0.0,
+        "motivational": 0.0,
+        "patriotic": 0.0,
+        "romantic": 0.0,
+        "folk": 0.0
+      },
+      "text_stats": {
+        "original_length": 49,
+        "processed_length": 49,
+        "reduction_ratio": 0.0,
+        "original_words": 10,
+        "processed_words": 10,
+        "has_devanagari": true,
+        "has_english": false
+      },
+      "language_mix": {
+        "devanagari": 1.7727272727272727,
+        "english": 0.0,
+        "other": -0.7727272727272727
+      }
+    },
+    "model_info": {
+      "model_type": "ensemble",
+      "model_name": "EnsembleEmotionClassifier",
+      "components": {
+        "enhanced_classifier": {
+          "model_type": "enhanced_rule_based",
+          "model_name": "EnhancedHindiEmotionClassifier",
+          "supported_emotions": [
+            "romantic",
+            "heartbreak",
+            "happy",
+            "energetic",
+            "peaceful",
+            "devotional",
+            "spiritual",
+            "motivational",
+            "inspirational",
+            "patriotic",
+            "folk",
+            "sufi",
+            "melancholic",
+            "philosophical",
+            "celebratory",
+            "nostalgic",
+            "playful",
+            "angry",
+            "longing",
+            "resignation"
+          ],
+          "total_keywords": 666,
+          "language_support": [
+            "Hindi",
+            "English",
+            "Hinglish",
+            "Regional"
+          ],
+          "features": [
+            "comprehensive_emotions",
+            "devotional_support",
+            "motivational_analysis",
+            "regional_detection",
+            "enhanced_confidence",
+            "structure_analysis"
+          ],
+          "song_types": [
+            "devotional",
+            "motivational",
+            "patriotic",
+            "sufi",
+            "folk",
+            "romantic",
+            "celebratory",
+            "classical",
+            "modern"
+          ]
+        },
+        "simple_classifier": {
+          "model_type": "rule_based",
+          "model_name": "SimpleHindiEmotionClassifier",
+          "supported_emotions": [
+            "romantic",
+            "heartbreak",
+            "longing",
+            "resignation",
+            "energetic",
+            "melancholic",
+            "happy",
+            "peaceful",
+            "angry",
+            "devotional",
+            "patriotic",
+            "nostalgic",
+            "celebratory",
+            "motivational",
+            "philosophical",
+            "playful"
+          ],
+          "total_keywords": 426,
+          "language_support": [
+            "Hindi",
+            "English",
+            "Hinglish"
+          ],
+          "features": [
+            "keyword_matching",
+            "weighted_scoring",
+            "batch_processing",
+            "structure_analysis"
+          ]
+        },
+        "transformer_available": false,
+        "preprocessor": "HindiTextPreprocessor"
+      },
+      "ensemble_weights": {
+        "enhanced": 0.6,
+        "simple": 0.2,
+        "transformer": 0.2,
+        "context": 0.1
+      },
+      "song_type_adjustments": [
+        "devotional",
+        "motivational",
+        "patriotic",
+        "sufi",
+        "folk",
+        "romantic"
+      ],
+      "features": [
+        "multi_classifier_ensemble",
+        "song_type_detection",
+        "confidence_calibration",
+        "contextual_analysis",
+        "regional_language_support",
+        "devotional_optimization",
+        "motivational_analysis",
+        "structural_progression"
+      ],
+      "supported_song_types": [
+        "devotional",
+        "motivational",
+        "patriotic",
+        "sufi",
+        "folk",
+        "romantic",
+        "celebratory",
+        "classical",
+        "modern",
+        "regional"
+      ],
+      "accuracy_optimizations": [
+        "ensemble_weighting",
+        "song_type_specific_adjustments",
+        "confidence_calibration",
+        "agreement_factor_analysis",
+        "contextual_boosting"
+      ]
+    }
+  },
+  "total_test_time_seconds": 91.37
+}

@@ -1,0 +1,67 @@
+================================================================================
+OPTIMIZED HINDI MUSIC EMOTION RECOGNITION SYSTEM - TEST REPORT
+================================================================================
+Test Date: 2025-09-14 21:41:33
+Total Test Time: 91.37 seconds
+
+SYSTEM INFORMATION:
+----------------------------------------
+Available Classifiers: 
+Primary Classifier: Unknown
+Preprocessing Features: Hinglish support, Regional language detection, Emotional marker preservation, Song type detection, Advanced normalization
+
+LYRICS CLASSIFICATION TEST:
+----------------------------------------
+DEVOTIONAL:
+  Predicted Emotion: Unknown
+  Confidence: 0.81
+  Processing Time: 8.22ms
+
+MOTIVATIONAL:
+  Predicted Emotion: Unknown
+  Confidence: 0.81
+  Processing Time: 0.0ms
+
+ROMANTIC:
+  Predicted Emotion: Unknown
+  Confidence: 0.81
+  Processing Time: 0.0ms
+
+PATRIOTIC:
+  Predicted Emotion: Unknown
+  Confidence: 0.81
+  Processing Time: 0.0ms
+
+FOLK:
+  Predicted Emotion: Unknown
+  Confidence: 0.81
+  Processing Time: 0.0ms
+
+HEARTBREAK:
+  Predicted Emotion: Unknown
+  Confidence: 0.81
+  Processing Time: 2.0ms
+
+SONG RECOGNITION TEST:
+----------------------------------------
+DEVOTIONAL SONGS:
+  Hanuman Chalisa - Unknown (0.83) [1916.38ms]
+
+MOTIVATIONAL SONGS:
+  Jai Ho - Unknown (0.70) [1573.31ms]
+
+ROMANTIC SONGS:
+  Tum Hi Ho - Unknown (0.70) [1678.46ms]
+
+PATRIOTIC SONGS:
+  Vande Mataram - ERROR: Could not acquire lyrics
+
+FOLK SONGS:
+  Nagada Sang Dhol - ERROR: Could not acquire lyrics
+
+HEARTBREAK SONGS:
+  Tujhe Bhula Diya - Unknown (0.71) [2307.98ms]
+
+================================================================================
+TEST COMPLETED SUCCESSFULLY
+================================================================================

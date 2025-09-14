@@ -166,23 +166,17 @@
                     <!-- Lyrics Analysis -->
                     {% if result.original_lyrics %}
                     <div class="card stats-card mb-4">
-                        <div class="col-md-8">
-                        <h1 class="display-6 mb-4">
-                            <i class="fas fa-heart text-primary me-3"></i>
-                            Emotion Analysis Results
-                        </h1>
+                        <div class="card-body">
+                            <h4 class="card-title mb-4">
+                                <i class="fas fa-file-text me-2"></i>
+                                Lyrics Analysis
+                            </h4>
                         
-                        <div class="card mb-4">
-                            <div class="card-header bg-primary text-white">
-                                <h5 class="mb-0">
-                                    <i class="fas fa-music me-2"></i>
-                                    Song Information
-                                </h5>
-                            </div>
-                            <div class="card-body">
-                                <h6 class="card-title">{{ result.song_title }}</h6>
+                            <!-- Song Information -->
+                            <div class="mb-4">
+                                <h6 class="fw-bold">{{ result.song_title }}</h6>
                                 {% if result.artist %}
-                                <p class="card-text text-muted">by {{ result.artist }}</p>
+                                <p class="text-muted">by {{ result.artist }}</p>
                                 {% endif %}
                                 {% if result.auto_fetched %}
                                 <div class="alert alert-success mt-3">
@@ -196,8 +190,8 @@
                                 </div>
                                 {% endif %}
                             </div>
-                        </div>
-                        <div class="row mb-4">
+                            <!-- Lyrics Statistics -->
+                            <div class="row mb-4">
                                 <div class="col-md-4 text-center">
                                     <div class="border-end">
                                         <h6 class="text-muted">Original Length</h6>
@@ -274,7 +268,7 @@
     <!-- Footer -->
     <footer class="bg-dark text-white py-4">
         <div class="container text-center">
-            <p>&copy; 2025 Hindi Music Emotion Recognition. Built with ❤️ for music lovers.</p>
+            <p>&copy; 2025 Hindi Music Emotion Recognition.</p>
         </div>
     </footer>
 
